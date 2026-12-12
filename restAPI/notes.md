@@ -40,3 +40,17 @@ Code	    Name	        Meaning
 409	        Conflict	    Data conflict
 500	        Internal Server Error	Server-side error
 ```
+
+
+```sql
+alter table public.test01 enable row level security;
+
+create policy "allow anon insert"
+on public.food_entry
+for insert
+to anon
+with check (true);
+```
+```zsh
+401 Client Error: Unauthorized for url: https://vajezsskonpkctlalqad.supabase.co/rest/v1/test01
+```
