@@ -40,7 +40,9 @@ Code	    Name	        Meaning
 409	        Conflict	    Data conflict
 500	        Internal Server Error	Server-side error
 ```
-
+```zsh
+401 Client Error: Unauthorized for url: https://vajezsskonpkctlalqad.supabase.co/rest/v1/test01
+```
 
 ```sql
 alter table public.test01 enable row level security;
@@ -51,6 +53,12 @@ for insert
 to anon
 with check (true);
 ```
-```zsh
-401 Client Error: Unauthorized for url: https://vajezsskonpkctlalqad.supabase.co/rest/v1/test01
+```sql
+CREATE POLICY "Allow read food_entry"
+ON public.food_entry
+FOR SELECT
+TO anon
+USING (true);
 ```
+
+
